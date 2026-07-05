@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgriVision AI Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=8" />
+    <style>
+      .form-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0.25rem 0 0.75rem;
+        font-size: 0.8rem;
+      }
+      .checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 500;
+        cursor: pointer;
+        color: rgba(244, 255, 246, 0.8);
+      }
+      .checkbox-label input {
+        cursor: pointer;
+        accent-color: var(--lime);
+      }
+      .forgot-link {
+        color: var(--lime);
+        text-decoration: none;
+        font-weight: 600;
+        transition: opacity 0.2s;
+        cursor: pointer;
+      }
+      .forgot-link:hover {
+        opacity: 0.8;
+      }
+      .spinner {
+        display: inline-block;
+        width: 1rem;
+        height: 1rem;
+        border: 2px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        border-top-color: white;
+        animation: spin 1s ease-in-out infinite;
+        margin-right: 0.5rem;
+        vertical-align: middle;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+
+    <main class="gravity-stage">
+      <div class="topbar">
+        <div class="wordmark">
+          <img class="logo-mark" src="./logo.png" alt="Logo" />
+          <span>AgriVision AI</span>
+        </div>
+        <div class="top-actions">
+          <button class="theme-button" type="button" aria-label="Switch theme">
+            <span class="theme-icon" aria-hidden="true"></span>
+            <span class="theme-label">Light</span>
+          </button>
+          <div class="status-strip" aria-hidden="true">
+            <span></span>
+            <span>VISION ONLINE</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="hero-field" aria-label="AgriVision AI access">
+        <div class="copy-stack">
+          <img src="./logo.png" alt="AgriVision AI Logo" style="width: 58px; height: 58px; margin-bottom: 1.5rem; border-radius: 12px; border: 1px solid rgba(216, 255, 106, 0.25); box-shadow: 0 0 25px rgba(120, 255, 154, 0.15); object-fit: cover;" />
+          <p class="system-label">AGENTIC FARM INTELLIGENCE</p>
+          <h1>AgriVision AI</h1>
+          <p class="lead">
+            One adaptive workspace for farmers, field teams, and crop intelligence.
+          </p>
+        </div>
+
+        <div class="console-scene" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+
+          <article class="hud-panel panel-map">
+            <div class="panel-head">
+              <span>FIELD SCAN</span>
+              <strong>LIVE</strong>
+            </div>
+            <div class="field-grid">
+              <span class="crop-cell healthy"></span>
+              <span class="crop-cell healthy"></span>
+              <span class="crop-cell warn"></span>
+              <span class="crop-cell healthy"></span>
+              <span class="crop-cell cool"></span>
+              <span class="crop-cell healthy"></span>
+              <span class="crop-cell danger"></span>
+              <span class="crop-cell healthy"></span>
+              <span class="crop-cell healthy"></span>
+            </div>
+          </article>
+
+          <article class="hud-panel panel-agent">
+            <div class="panel-head">
+              <span>AI ROUTER</span>
+              <strong>03</strong>
+            </div>
+            <div class="route-line"><span></span><b>Identify access lane</b></div>
+            <div class="route-line"><span></span><b>Load crop profile</b></div>
+            <div class="route-line"><span></span><b>Sync field alerts</b></div>
+          </article>
+
+          <article class="hud-panel panel-weather">
+            <div class="panel-head">
+              <span>CANOPY</span>
+              <strong>92%</strong>
+            </div>
+            <div class="meter"><span></span></div>
+            <p>Soil + satellite signals aligned</p>
+          </article>
+        </div>
+
+        <section class="auth-module" aria-label="Login form">
+          <div class="auth-topline">
+            <span></span>
+            <p>ACCESS NODE</p>
+          </div>
+
+          <div class="auth-title">
+            <h2>Sign in</h2>
+            <p>Credentials are routed automatically.</p>
+          </div>
+
+          <form id="loginForm" class="login-form">
+            <label for="identity">
+              Username / Phone number
+              <input
+                id="identity"
+                name="identity"
+                type="text"
+                autocomplete="username"
+                placeholder="staff@agrivision.ai or phone"
+                required
+              />
+            </label>
+
+            <label for="password">
+              Password
+              <div class="password-wrap">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="password123"
+                  required
+                />
+                <button class="ghost-button" type="button" id="togglePassword" aria-label="Show password">
+                  Show
+                </button>
+              </div>
+            </label>
+
+            <div class="form-options">
+              <label class="checkbox-label" for="rememberMe">
+                <input type="checkbox" id="rememberMe" name="rememberMe" />
+                Remember Me
+              </label>
+              <a href="#" id="forgotPasswordLink" class="forgot-link">Forgot Password?</a>
+            </div>
+
+            <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+
+            <button class="primary-button magnetic" type="submit" id="loginSubmitButton" disabled>
+              Continue
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <button class="secondary-button" type="button" id="registerButton">
+              Register new user
+            </button>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <section class="portal-view" id="portalView" aria-live="polite" hidden>
+      <div class="portal-shell">
+        <aside class="portal-sidebar">
+          <div>
+            <div class="wordmark portal-wordmark">
+              <img class="logo-mark" src="./logo.png" alt="Logo" />
+              <span>AgriVision AI</span>
+            </div>
+            <p class="portal-role" id="portalRole"></p>
+          </div>
+
+          <nav class="portal-nav" id="sidebarNav" aria-label="Portal navigation">
+            <!-- Dynamically populated in app.js -->
+          </nav>
+
+          <div class="sidebar-footer">
+            <button class="theme-button portal-theme-button" type="button" aria-label="Switch theme">
+              <span class="theme-icon" aria-hidden="true"></span>
+              <span class="theme-label">Light</span>
+            </button>
+            <button class="secondary-button logout-button" type="button" id="logoutButton">Log out</button>
+          </div>
+        </aside>
+
+        <main class="portal-main">
+          <header class="portal-header">
+            <div>
+              <p class="system-label" id="portalEyebrow"></p>
+              <h2 id="portalTitle"></h2>
+            </div>
+            <p id="portalText"></p>
+          </header>
+
+          <div class="portal-kpis" aria-hidden="true">
+            <article>
+              <span>Crop queue</span>
+              <strong id="kpiRegistrations">0</strong>
+            </article>
+            <article>
+              <span>Coverage</span>
+              <strong>India</strong>
+            </article>
+            <article>
+              <span>AI estimate</span>
+              <strong>Ready</strong>
+            </article>
+          </div>
+
+          <section class="portal-page active" id="registerPage">
+            <div class="section-heading">
+              <h3>Register crop</h3>
+              <p>Select your farm location, crop, and acres before final review.</p>
+            </div>
+            <form class="data-form" id="cropRegisterForm">
+              <div class="form-grid address-grid" data-form-scope="register"></div>
+              <div class="form-grid">
+                <label>
+                  Crop
+                  <select name="crop" required></select>
+                </label>
+                <label>
+                  Acres
+                  <input name="acres" type="number" min="0.1" step="0.1" placeholder="Example: 3.5" required />
+                </label>
+              </div>
+              <button class="primary-button" type="submit">Review registration</button>
+            </form>
+          </section>
+
+          <section class="portal-page" id="estimatePage">
+            <div class="section-heading">
+              <h3>Estimation</h3>
+              <p>Choose location, crop, and acres to calculate an indicative harvest value.</p>
+            </div>
+            <form class="data-form" id="estimateForm">
+              <div class="form-grid address-grid" data-form-scope="estimate"></div>
+              <div class="form-grid">
+                <label>
+                  Crop
+                  <select name="crop" required></select>
+                </label>
+                <label>
+                  Acres
+                  <input name="acres" type="number" min="0.1" step="0.1" placeholder="Example: 2" required />
+                </label>
+              </div>
+              <button class="primary-button" type="submit">Estimate</button>
+            </form>
+            <div class="estimate-result" id="estimateResult" hidden></div>
+          </section>
+
+          <section class="portal-page" id="activityPage">
+            <div class="section-heading">
+              <h3>Recent activity</h3>
+              <p>Your latest crop registrations appear here after submission.</p>
+            </div>
+            <div class="activity-list" id="farmerActivity"></div>
+          </section>
+
+          <section class="portal-page" id="dashboardPage">
+            <div class="section-heading">
+              <h3>System Dashboard</h3>
+              <p>Real-time analytics and prediction requests.</p>
+            </div>
+            
+            <div class="dashboard-stats" id="dashboardStatsContainer"></div>
+
+            <div class="charts-container" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.5rem;">
+              <div class="chart-card" style="background: rgba(19, 33, 24, 0.48); border: 1px solid rgba(216, 255, 106, 0.16); padding: 1.2rem; border-radius: 16px; backdrop-filter: blur(12px);">
+                <h4 style="margin: 0 0 1rem 0; color: var(--lime); font-size: 0.95rem;">Crop Production (Acreage)</h4>
+                <div class="chart-mock" id="cropProductionChart"></div>
+              </div>
+              <div class="chart-card" style="background: rgba(19, 33, 24, 0.48); border: 1px solid rgba(216, 255, 106, 0.16); padding: 1.2rem; border-radius: 16px; backdrop-filter: blur(12px);">
+                <h4 style="margin: 0 0 1rem 0; color: var(--lime); font-size: 0.95rem;">Farmer Registration Trends</h4>
+                <div class="chart-mock" id="farmerRegistrationTrendChart"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="portal-page" id="govMgmtPage">
+            <div class="section-heading">
+              <h3>Government User Management</h3>
+              <p>Configure internal accounts, roles, and location-based permissions.</p>
+            </div>
+
+            <div class="filter-bar" id="govFilterFormContainer" style="display: flex; flex-direction: column; gap: 0.75rem; background: rgba(19, 33, 24, 0.48); border: 1px solid rgba(216, 255, 106, 0.16); padding: 1rem; border-radius: 16px; margin-bottom: 1.2rem;">
+              <input type="search" id="govSearch" placeholder="Search by name, email, designation or employee ID..." style="width: 100%; box-sizing: border-box;" />
+              <div class="filter-controls" style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <select id="govFilterState" style="width: auto; min-width: 130px;"></select>
+                  <select id="govFilterDistrict" style="width: auto; min-width: 130px;">
+                    <option value="">All Districts</option>
+                  </select>
+                  <select id="govFilterDept" style="width: auto; min-width: 130px;">
+                    <option value="">All Departments</option>
+                    <option value="Agriculture">Agriculture</option>
+                    <option value="Horticulture">Horticulture</option>
+                    <option value="Revenue">Revenue</option>
+                    <option value="Research">Research</option>
+                  </select>
+                  <select id="govFilterStatus" style="width: auto; min-width: 130px;">
+                    <option value="">All Statuses</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                  </select>
+                </div>
+                <button class="primary-button magnetic" type="button" id="addGovUserButton">Add Government User</button>
+              </div>
+            </div>
+
+            <div class="staff-table-wrap">
+              <table class="staff-table">
+                <thead>
+                  <tr>
+                    <th>User / Employee ID</th>
+                    <th>Role</th>
+                    <th>Dept / Designation</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="govUsersList"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="portal-page" id="placeholderPage">
+            <div class="section-heading">
+              <h3 id="placeholderPageTitle">Module Name</h3>
+              <p id="placeholderPageDesc">System analytics and services.</p>
+            </div>
+            <div class="placeholder-content" id="placeholderPageContent"></div>
+          </section>
+
+          <section class="portal-page" id="staffPage">
+            <div class="section-heading">
+              <h3>Crop registrations</h3>
+              <p>Submitted farmer registrations with timestamps.</p>
+            </div>
+            
+            <form class="filter-bar" id="staffFilterForm">
+              <input type="search" id="staffSearchName" placeholder="Search by farmer name..." />
+              <div class="form-grid address-grid" data-form-scope="staffFilter"></div>
+              <button class="secondary-button" type="reset" id="resetFilters">Clear filters</button>
+            </form>
+
+            <div class="staff-table-wrap">
+              <table class="staff-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Farmer</th>
+                    <th>Location</th>
+                    <th>Season</th>
+                    <th>Crop</th>
+                    <th>Acres</th>
+                  </tr>
+                </thead>
+                <tbody id="staffRegistrations"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="portal-page" id="settingsPage">
+            <div class="section-heading">
+              <h3>System Settings</h3>
+              <p>Monitor crop crowding and manage registration availability by location.</p>
+            </div>
+            
+            <form class="filter-bar" id="settingsFilterForm">
+              <div class="form-grid address-grid" data-form-scope="settingsFilter"></div>
+              <button class="secondary-button" type="reset" id="resetSettingsFilters">Clear filters</button>
+            </form>
+
+            <div class="settings-grid" id="cropSettingsGrid"></div>
+          </section>
+
+          <section class="portal-page" id="profilePage">
+            <div class="section-heading">
+              <h3>Your Profile</h3>
+              <p>Update your personal details and credentials.</p>
+            </div>
+            <form class="data-form" id="profileForm">
+              <div class="form-grid">
+                <label>
+                  Identity / Phone
+                  <input id="profileIdentity" type="text" disabled />
+                </label>
+                <label>
+                  Full Name
+                  <input id="profileName" type="text" required />
+                </label>
+                <label>
+                  New Password
+                  <input id="profilePassword" type="password" placeholder="Leave blank to keep current password" />
+                </label>
+              </div>
+              <button class="primary-button" type="submit">Save Changes</button>
+              <p class="form-message" id="profileMessage" aria-live="polite"></p>
+            </form>
+          </section>
+        </main>
+      </div>
+
+      <div class="review-modal" id="reviewModal" hidden>
+        <form class="review-card" id="reviewForm">
+          <div class="section-heading">
+            <p class="system-label">Final review</p>
+            <h3>Verify crop registration</h3>
+          </div>
+          <div class="form-grid review-grid" id="reviewFields"></div>
+          <div class="review-actions">
+            <button class="secondary-button" type="button" id="cancelReview">Edit later</button>
+            <button class="primary-button" type="submit">Register</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Add/Edit Gov User Modal -->
+      <div class="review-modal" id="govUserModal" hidden>
+        <form class="review-card" id="govUserForm" style="max-width: 680px; width: 90%; max-height: 90vh; overflow-y: auto;">
+          <div class="section-heading">
+            <p class="system-label" id="govUserModalLabel">ADD GOVERNMENT USER</p>
+            <h3 id="govUserModalTitle">Create Government Account</h3>
+          </div>
+          
+          <input type="hidden" id="govUserUid" name="uid" />
+
+          <div class="form-grid" style="grid-template-columns: repeat(2, 1fr); gap: 0.75rem; display: grid;">
+            <h4 style="grid-column: span 2; margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--lime);">Personal Details</h4>
+            
+            <label for="govFullName">
+              Full Name
+              <input id="govFullName" name="name" type="text" placeholder="John Doe" required />
+            </label>
+            <label for="govEmpId">
+              Employee ID
+              <input id="govEmpId" name="employeeId" type="text" placeholder="EMP-12345" required />
+            </label>
+            <label for="govDept">
+              Department
+              <select id="govDept" name="department" required>
+                <option value="Agriculture">Agriculture</option>
+                <option value="Horticulture">Horticulture</option>
+                <option value="Revenue">Revenue</option>
+                <option value="Research">Research</option>
+              </select>
+            </label>
+            <label for="govDesignation">
+              Designation
+              <input id="govDesignation" name="designation" type="text" placeholder="District Officer" required />
+            </label>
+            <label for="govEmail">
+              Official Email
+              <input id="govEmail" name="email" type="email" placeholder="officer@agrivision.gov" required />
+            </label>
+            <label for="govPhone">
+              Mobile Number
+              <input id="govPhone" name="phone" type="tel" placeholder="9999999999" required />
+            </label>
+
+            <h4 style="grid-column: span 2; margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--lime);">Office & Jurisdiction</h4>
+            
+            <label for="govState">
+              State
+              <select id="govState" name="state" required>
+                <option value="" disabled selected>Select state</option>
+              </select>
+            </label>
+            <label for="govDistrict">
+              District
+              <select id="govDistrict" name="district" required>
+                <option value="" disabled selected>Select district</option>
+              </select>
+            </label>
+            <label for="govOfficeName" class="full-width">
+              Office Name
+              <input id="govOfficeName" name="officeName" type="text" placeholder="District Agri Commissionerate" required />
+            </label>
+            <label for="govOfficeAddr" class="full-width">
+              Office Address
+              <input id="govOfficeAddr" name="officeAddress" type="text" placeholder="123 Government Complex, Area Road" required />
+            </label>
+
+            <h4 style="grid-column: span 2; margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--lime);">Credentials & Security</h4>
+            
+            <label for="govUsername">
+              Username
+              <input id="govUsername" name="username" type="text" placeholder="officer123" required />
+            </label>
+            <label for="govTempPass">
+              Temporary Password
+              <input id="govTempPass" name="temporaryPassword" type="text" placeholder="password123" required />
+            </label>
+            <label for="govRole" class="full-width">
+              Role
+              <select id="govRole" name="role" required>
+                <option value="government">Government Officer</option>
+                <option value="government_admin">Government Admin</option>
+                <option value="super_admin">Super Admin</option>
+              </select>
+            </label>
+
+            <h4 style="grid-column: span 2; margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--lime);">Assigned Permissions</h4>
+            <div class="permissions-checks-grid" style="grid-column: span 2; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; font-size: 0.8rem; background: rgba(0,0,0,0.2); padding: 0.75rem; border-radius: 8px;">
+              <label class="checkbox-label"><input type="checkbox" name="permissions" value="dashboard_access" checked /> Dashboard Access</label>
+              <label class="checkbox-label"><input type="checkbox" name="permissions" value="farmer_data" checked /> Farmer Data</label>
+              <label class="checkbox-label"><input type="checkbox" name="permissions" value="district_analytics" /> District Analytics</label>
+              <label class="checkbox-label"><input type="checkbox" name="permissions" value="state_analytics" /> State Analytics</label>
+              <label class="checkbox-label"><input type="checkbox" name="permissions" value="ai_reports" /> AI Reports</label>
+              <label class="checkbox-label"><input type="checkbox" name="permissions" value="export_reports" /> Export Reports</label>
+              <label class="checkbox-label"><input type="checkbox" name="permissions" value="gov_schemes" /> Government Schemes</label>
+              <label class="checkbox-label"><input type="checkbox" name="permissions" value="report_downloads" /> Report Downloads</label>
+              <label class="checkbox-label"><input type="checkbox" name="permissions" value="user_mgmt" /> User Management</label>
+            </div>
+          </div>
+          
+          <p class="form-message" id="govUserMessage" role="status" aria-live="polite" style="margin-top: 0.5rem;"></p>
+
+          <div class="review-actions" style="margin-top: 1.2rem;">
+            <button class="secondary-button" type="button" id="cancelGovUser">Cancel</button>
+            <button class="primary-button" type="submit" id="submitGovUser">Save User</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Force Password Reset Modal -->
+      <div class="review-modal" id="forceResetModal" hidden>
+        <form class="review-card" id="forceResetForm" style="max-width: 480px; width: 90%;">
+          <div class="section-heading">
+            <p class="system-label" style="color: var(--lime); font-weight: 800;">SECURITY FIRST LOGIN</p>
+            <h3>Force Password Change</h3>
+            <p>You must update your temporary password before accessing the system.</p>
+          </div>
+          <div class="form-grid">
+            <label for="forceNewPassword" class="full-width">
+              New Password
+              <input id="forceNewPassword" type="password" placeholder="New Password" required />
+            </label>
+            <label for="forceConfirmPassword" class="full-width">
+              Confirm New Password
+              <input id="forceConfirmPassword" type="password" placeholder="Confirm Password" required />
+            </label>
+          </div>
+          <ul class="password-requirements" id="forcePassReqs" style="margin-top: 1rem; padding-left: 1.2rem; font-size: 0.75rem; color: rgba(244, 255, 246, 0.5); display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.25rem;">
+            <li id="forceReqLength">Min 8 characters</li>
+            <li id="forceReqUpper">One uppercase letter</li>
+            <li id="forceReqLower">One lowercase letter</li>
+            <li id="forceReqNumber">One number</li>
+            <li id="forceReqSpecial">One special character</li>
+          </ul>
+          <p class="form-message" id="forceResetMessage" role="status" aria-live="polite" style="margin-top: 0.5rem;"></p>
+          <div class="review-actions" style="margin-top: 1.2rem;">
+            <button class="primary-button" type="submit" id="forceResetSubmit" disabled style="width: 100%;">
+              Save and Continue
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="./location-data.js?v=2"></script>
+    <script type="module" src="./app.js?v=6"></script>
+  </body>
+</html>

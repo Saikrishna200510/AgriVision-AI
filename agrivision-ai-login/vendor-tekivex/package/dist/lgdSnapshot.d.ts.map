@@ -1,0 +1,1 @@
+{"version":3,"file":"lgdSnapshot.d.ts","sourceRoot":"","sources":["../src/lgdSnapshot.ts"],"names":[],"mappings":"AAwBA,OAAO,KAAK,EAAiB,eAAe,EAAE,MAAM,YAAY,CAAC;AAkCjE,MAAM,WAAW,kBAAkB;IACjC;;;;OAIG;IACH,UAAU,CAAC,EAAE,SAAS,MAAM,EAAE,CAAC;CAChC;AAED;;;;;;;;;;;;;;;;GAgBG;AACH,wBAAgB,WAAW,CAAC,OAAO,GAAE,kBAAuB,GAAG,eAAe,CA+B7E;AAED;0DAC0D;AAC1D,eAAO,MAAM,eAAe;;;;;;CAMlB,CAAC"}
